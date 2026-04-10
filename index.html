@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Contact Mangement System | Ultimate CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <aside class="border-end shadow-sm" id="sidebar-wrapper">
+            <div class="sidebar-heading border-bottom py-4 px-3 d-flex align-items-center justify-content-between">
+                <h4 class="mb-0 fw-700 text-primary"><i class="fas fa-bolt me-2"></i>Free CRM</h4>
+                <button class="btn btn-sm d-lg-none" id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="list-group list-group-flush p-3">
+                <div class="d-grid mb-4">
+                    <button class="btn btn-primary shadow py-2 fw-bold" data-bs-toggle="modal"
+                        data-bs-target="#contactModal">
+                        <i class="fas fa-plus-circle me-2"></i>New Contact
+                    </button>
+                </div>
+
+                <label class="text-uppercase fw-bold text-muted small mb-2">Navigation</label>
+                <a href="#" class="list-group-item list-group-item-action rounded active filter-btn" data-filter="all">
+                    <i class="fas fa-th-large me-2"></i>All Contacts
+                </a>
+                <a href="#" class="list-group-item list-group-item-action rounded filter-btn" data-filter="favorite">
+                    <i class="fas fa-heart me-2 text-danger"></i>Favorites
+                </a>
+                <a href="#" class="list-group-item list-group-item-action rounded filter-btn" data-filter="recent">
+                    <i class="fas fa-history me-2"></i>Recent
+                </a>
+
+                <hr class="my-3">
+                <label class="text-uppercase fw-bold text-muted small mb-2">Groups</label>
+                <a href="#" class="list-group-item list-group-item-action rounded filter-btn" data-filter="Work"><i
+                        class="fas fa-briefcase me-2 text-primary"></i>Work</a>
+                <a href="#" class="list-group-item list-group-item-action rounded filter-btn" data-filter="Personal"><i
+                        class="fas fa-user me-2 text-success"></i>Personal</a>
+                <a href="#" class="list-group-item list-group-item-action rounded filter-btn" data-filter="Family"><i
+                        class="fas fa-home me-2 text-warning"></i>Family</a>
+            </div>
+        </aside>
+
+        <main id="page-content-wrapper" class="w-100">
+            <nav class="navbar navbar-expand-lg border-bottom px-4 py-3 sticky-top bg-body blur-nav">
+                <button class="btn btn-light border me-3" id="menu-toggle"><i class="fas fa-bars"></i></button>
+
+                <div class="input-group w-50 d-none d-md-flex">
+                    <span class="input-group-text bg-transparent border-end-0 text-muted"><i
+                            class="fas fa-search"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-start-0 ps-0 shadow-none"
+                        placeholder="Search by name, email, or category...">
+                </div>
+
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <div class="theme-switch" id="theme-toggle" role="button" title="Toggle Theme">
+                        <i class="fas fa-moon fs-5" id="theme-icon"></i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-toggle="dropdown">
+                            Tools <i class="fas fa-chevron-down ms-1 small"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                            <li><a class="dropdown-item" href="#" id="exportCsv"><i
+                                        class="fas fa-file-csv me-2 text-success"></i>Export CSV</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item text-danger" href="#" id="clearAll"><i
+                                        class="fas fa-trash-alt me-2"></i>Wipe Database</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                <div id="statsRow" class="row mb-4 g-3"></div>
+
+                <div class="row g-4" id="contactGrid">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <button class="btn btn-primary fab d-md-none" data-bs-toggle="modal" data-bs-target="#contactModal">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-700">Contact Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="contactForm">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="contactId">
+
+                        <div class="text-center mb-4">
+                            <div id="imagePreview" class="avatar-preview mx-auto mb-2">
+                                <i class="fas fa-user-circle fa-4x text-muted"></i>
+                            </div>
+                            <input type="url" id="imgUrl"
+                                class="form-control form-control-sm border-0 bg-light text-center"
+                                placeholder="Paste Image URL here...">
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Full Name</label>
+                                <input type="text" id="name" class="form-control bg-light border-0 py-2"
+                                    placeholder="e.g. M. Waseem" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control bg-light border-0 py-2"
+                                    placeholder="+92 ..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Group</label>
+                                <select id="category" class="form-select bg-light border-0 py-2">
+                                    <option value="Personal">Personal</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Family">Family</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Email Address</label>
+                                <input type="email" id="email" class="form-control bg-light border-0 py-2"
+                                    placeholder="name@email.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Quick Notes</label>
+                                <textarea id="notes" class="form-control bg-light border-0" rows="2"
+                                    placeholder="Add a short description..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">Save Contact
+                            Info</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
